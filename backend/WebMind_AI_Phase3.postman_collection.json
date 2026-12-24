@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "WebMind AI - Phase 3 Content Extraction",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "websiteId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Extract Website Content",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maxPages\": 5,\n  \"timeoutMs\": 15000,\n  \"useJsFallback\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/websites/{{websiteId}}/extract"
+      }
+    },
+    {
+      "name": "Get Extracted Website Content",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/websites/{{websiteId}}/content"
+      }
+    }
+  ]
+}

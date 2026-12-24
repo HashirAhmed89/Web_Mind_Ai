@@ -1,0 +1,35 @@
+{
+  "name": "webmind-ai-backend",
+  "version": "1.0.0",
+  "description": "WebMind AI Backend API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test:phase1": "node scripts/testAuth.js",
+    "test:phase2": "node scripts/testWebsites.js",
+    "test:phase3": "node scripts/testExtraction.js",
+    "test:phase4": "node scripts/testProcessing.js",
+    "test:phase5": "node scripts/testLlm.js",
+    "test:phase6": "node scripts/testEmbeddings.js",
+    "test:phase7": "node scripts/testPhase7.js",
+    "test": "node scripts/testAuth.js && node scripts/testWebsites.js && node scripts/testExtraction.js && node scripts/testProcessing.js && node scripts/testLlm.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "bcryptjs": "^3.0.3",
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "WebMind AI - Phase 5 LLM Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "LLM Status",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/llm/status"
+      }
+    },
+    {
+      "name": "Basic LLM Chat",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Explain in two sentences what Retrieval-Augmented Generation (RAG) is.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/llm/chat"
+      }
+    },
+    {
+      "name": "Website QA Prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"websiteTitle\": \"WebMind Docs\",\n  \"websiteUrl\": \"https://docs.example.com\",\n  \"context\": \"WebMind AI extracts website content, cleans text into 800-character chunks with 150-character overlap, and answers user questions using Qwen 2.5 3B Instruct.\",\n  \"question\": \"What chunk size and model does WebMind AI use?\"\n}"
+        },
+        "url": "{{baseUrl}}/api/llm/qa"
+      }
+    }
+  ]
+}

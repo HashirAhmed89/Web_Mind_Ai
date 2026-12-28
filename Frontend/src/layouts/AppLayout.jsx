@@ -1,6 +1,6 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 
-export default function AppLayout({ children }) {
+export default function AppLayout() {
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -34,7 +34,9 @@ export default function AppLayout({ children }) {
           </div>
         </nav>
       </header>
-      <main className="main-content">{children}</main>
+      <main className="main-content">
+        <Outlet />
+      </main>
       <footer className="site-footer">
         <span>WebMind AI</span>
         <span>Understand your websites, simply.</span>

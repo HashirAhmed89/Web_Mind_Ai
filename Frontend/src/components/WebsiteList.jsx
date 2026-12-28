@@ -1,3 +1,5 @@
+import WebsiteStatus from "./websites/WebsiteStatus.jsx";
+
 export default function WebsiteList({ websites }) {
   return (
     <ul className="website-list">
@@ -8,15 +10,11 @@ export default function WebsiteList({ websites }) {
           </span>
           <span className="website-details">
             <strong>{website.name}</strong>
-            <span>{website.url}</span>
+            <a href={website.url} rel="noopener noreferrer" target="_blank">
+              {website.url}
+            </a>
           </span>
-          <span className="website-pages">{website.pages} pages</span>
-          <span
-            className={`website-status ${website.status.toLowerCase()}`}
-          >
-            <span className="status-dot" aria-hidden="true" />
-            {website.status}
-          </span>
+          <WebsiteStatus status={website.status} />
         </li>
       ))}
     </ul>

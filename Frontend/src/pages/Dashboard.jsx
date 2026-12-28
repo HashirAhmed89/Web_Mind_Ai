@@ -1,13 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import MetricCard from "../components/MetricCard.jsx";
 import WebsiteList from "../components/WebsiteList.jsx";
-import { websitePreview } from "../data/websitePreview.js";
-
-const processedCount = websitePreview.filter(
-  (website) => website.status === "Processed",
-).length;
 
 export default function Dashboard() {
+  const { websites } = useOutletContext();
+  const processedCount = websites.filter(
+    (website) => website.status === "Processed",
+  ).length;
+
   return (
     <div className="dashboard-content">
       <header className="dashboard-heading">
@@ -59,7 +59,7 @@ export default function Dashboard() {
           detail="In this workspace preview"
           icon="globe"
           label="Total websites"
-          value={websitePreview.length}
+          value={websites.length}
         />
         <MetricCard
           detail="Ready to explore"
@@ -80,7 +80,7 @@ export default function Dashboard() {
             <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <WebsiteList websites={websitePreview.slice(0, 3)} />
+        <WebsiteList websites={websites.slice(0, 3)} />
       </section>
     </div>
   );

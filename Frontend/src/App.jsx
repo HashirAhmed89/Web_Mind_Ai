@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import DashboardLayout from "./layouts/DashboardLayout.jsx";
 import AppLayout from "./layouts/AppLayout.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import Chat from "./pages/Chat.jsx";
+import ChatHistory from "./pages/ChatHistory.jsx";
 import Login from "./pages/Login.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Register from "./pages/Register.jsx";
@@ -19,17 +21,9 @@ export default function App() {
       </Route>
       <Route path="/dashboard" element={<DashboardLayout />}>
         <Route index element={<Dashboard />} />
+        <Route path="chat" element={<Chat />} />
+        <Route path="history" element={<ChatHistory />} />
         <Route path="websites" element={<WebsitesPage />} />
-        <Route
-          path="history"
-          element={
-            <WorkspaceSection
-              icon="history"
-              title="Chat history"
-              description="Your website conversations will appear here."
-            />
-          }
-        />
         <Route
           path="settings"
           element={

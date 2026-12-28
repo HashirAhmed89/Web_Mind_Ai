@@ -9,6 +9,42 @@ const shapes = {
       strokeWidth="1.8"
     />
   ),
+  chat: (
+    <>
+      <path
+        d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-2.5 2v-5.2A7.5 7.5 0 1 1 20 11.5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.7"
+      />
+      <path
+        d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="2.2"
+      />
+    </>
+  ),
+  alert: (
+    <>
+      <path
+        d="M12 3.5 21 20H3l9-16.5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.7"
+      />
+      <path
+        d="M12 9v4.5M12 17h.01"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.9"
+      />
+    </>
+  ),
   dashboard: (
     <>
       <rect

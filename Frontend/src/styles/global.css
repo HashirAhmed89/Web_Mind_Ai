@@ -960,7 +960,7 @@ h1 {
 .website-row {
   display: grid;
   min-height: 76px;
-  grid-template-columns: 38px minmax(0, 1fr) 90px 116px;
+  grid-template-columns: 38px minmax(0, 1fr) 116px;
   align-items: center;
   gap: 13px;
   border-top: 1px solid #edf0f5;
@@ -1011,12 +1011,17 @@ h1 {
   white-space: nowrap;
 }
 
-.website-details > span {
+.website-details > span,
+.website-details > a {
   overflow: hidden;
   color: var(--color-muted);
   font-size: 0.77rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.website-details > a:hover {
+  color: var(--color-accent);
 }
 
 .website-pages {

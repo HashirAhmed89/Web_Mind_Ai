@@ -4,6 +4,7 @@ import Icon from "./Icon.jsx";
 const navigationItems = [
   { label: "Dashboard", path: "/dashboard", icon: "dashboard", end: true },
   { label: "My Websites", path: "/dashboard/websites", icon: "globe" },
+  { label: "AI Chat", path: "/dashboard/chat", icon: "chat" },
   { label: "Chat History", path: "/dashboard/history", icon: "history" },
   { label: "Settings", path: "/dashboard/settings", icon: "settings" },
 ];

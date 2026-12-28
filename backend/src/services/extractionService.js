@@ -1,14 +1,18 @@
 const fs = require('node:fs');
+const http = require('node:http');
+const https = require('node:https');
 const axios = require('axios');
 const cheerio = require('cheerio');
 const { chromium } = require('playwright-core');
 const Website = require('../models/Website');
 const ExtractedPage = require('../models/ExtractedPage');
-const { validateAndNormalizeUrl } = require('../utils/urlValidator');
+const { validateAndNormalizeUrl, assertSafeUrlAndResolve } = require('../utils/urlValidator');
 
 const DEFAULT_TIMEOUT_MS = 15000;
 const DEFAULT_MAX_PAGES = 5;
 const MAX_ALLOWED_PAGES = 20;
+const MAX_REDIRECTS = 5;
+const MAX_RESPONSE_BYTES = 5 * 1024 * 1024; // 5 MB max downloaded page size
 
 const IGNORED_EXTENSIONS = [
   '.pdf', '.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.ico',
@@ -41,19 +45,46 @@ const cleanText = (text) =>
     .trim();
 
 /**
- * Fetch static HTML via Axios with timeout and content-type validation.
+ * Fetch static HTML via Axios with SSRF protection, manual redirect revalidation,
+ * DNS-rebinding pinning, size limit, timeout, and content-type validation.
  */
 const fetchStaticHtml = async (url, timeoutMs = DEFAULT_TIMEOUT_MS) => {
   try {
-    const response = await axios.get(url, {
-      timeout: timeoutMs,
-      maxRedirects: 5,
-      headers: {
-        'User-Agent': 'WebMindAI-Bot/1.0 (+https://github.com/webmind-ai)',
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      },
-      validateStatus: (status) => status >= 200 && status < 400,
-    });
+    let currentUrl = url;
+    let response;
+
+    for (let redirectCount = 0; redirectCount <= MAX_REDIRECTS; redirectCount += 1) {
+      const safeTarget = await assertSafeUrlAndResolve(currentUrl);
+      const httpAgent = new http.Agent({ lookup: safeTarget.lookup });
+      const httpsAgent = new https.Agent({ lookup: safeTarget.lookup });
+
+      response = await axios.get(safeTarget.url, {
+        timeout: timeoutMs,
+        maxRedirects: 0,
+        maxContentLength: MAX_RESPONSE_BYTES,
+        maxBodyLength: MAX_RESPONSE_BYTES,
+        httpAgent,
+        httpsAgent,
+        headers: {
+          'User-Agent': 'WebMindAI-Bot/1.0 (+https://github.com/webmind-ai)',
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        },
+        validateStatus: (status) => status >= 200 && status < 400,
+      });
+
+      if (response.status >= 300 && response.status < 400 && response.headers.location) {
+        if (redirectCount >= MAX_REDIRECTS) {
+          const redirectErr = new Error(`Too many redirects (max ${MAX_REDIRECTS}) when fetching ${url}`);
+          redirectErr.code = 'TOO_MANY_REDIRECTS';
+          throw redirectErr;
+        }
+        currentUrl = new URL(response.headers.location, safeTarget.url).toString();
+        continue;
+      }
+
+      currentUrl = safeTarget.url;
+      break;
+    }
 
     const contentType = String(response.headers['content-type'] || '').toLowerCase();
     if (contentType && !contentType.includes('text/html') && !contentType.includes('application/xhtml+xml')) {
@@ -65,13 +96,18 @@ const fetchStaticHtml = async (url, timeoutMs = DEFAULT_TIMEOUT_MS) => {
     return {
       html: typeof response.data === 'string' ? response.data : String(response.data || ''),
       httpStatus: response.status,
-      finalUrl: response.request?.res?.responseUrl || url,
+      finalUrl: currentUrl,
     };
   } catch (error) {
     if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
       const timeoutErr = new Error(`Request timed out after ${timeoutMs}ms for ${url}`);
       timeoutErr.code = 'EXTRACTION_TIMEOUT';
       throw timeoutErr;
+    }
+    if (error.code === 'ERR_FR_MAX_BODY_LENGTH_EXCEEDED' || error.code === 'ERR_FR_MAX_CONTENT_LENGTH_EXCEEDED') {
+      const sizeErr = new Error(`Response exceeded maximum allowed size of ${MAX_RESPONSE_BYTES} bytes`);
+      sizeErr.code = 'RESPONSE_TOO_LARGE';
+      throw sizeErr;
     }
     if (error.response) {
       const httpErr = new Error(`HTTP ${error.response.status} when fetching ${url}`);
@@ -83,9 +119,12 @@ const fetchStaticHtml = async (url, timeoutMs = DEFAULT_TIMEOUT_MS) => {
 };
 
 /**
- * Render a JavaScript-heavy page using headless Chromium (Edge/Chrome) via playwright-core.
+ * Render a JavaScript-heavy page using headless Chromium (Edge/Chrome) via playwright-core,
+ * enforcing SSRF validation on the initial URL and all sub-requests/redirects.
  */
 const fetchRenderedHtml = async (url, timeoutMs = DEFAULT_TIMEOUT_MS) => {
+  const safeInitial = await assertSafeUrlAndResolve(url);
+
   const executablePath = findBrowserExecutable();
   if (!executablePath) {
     throw new Error('No Chromium/Edge executable found for JavaScript-rendered fallback');
@@ -105,12 +144,28 @@ const fetchRenderedHtml = async (url, timeoutMs = DEFAULT_TIMEOUT_MS) => {
     const page = await context.newPage();
     page.setDefaultTimeout(timeoutMs);
 
-    const response = await page.goto(url, {
+    await page.route('**/*', async (route) => {
+      const reqUrl = route.request().url();
+      if (reqUrl.startsWith('data:') || reqUrl.startsWith('blob:')) {
+        return route.continue();
+      }
+      try {
+        await assertSafeUrlAndResolve(reqUrl);
+        return route.continue();
+      } catch {
+        return route.abort('blockedbyclient');
+      }
+    });
+
+    const response = await page.goto(safeInitial.url, {
       waitUntil: 'domcontentloaded',
       timeout: timeoutMs,
     });
 
     await page.waitForLoadState('networkidle', { timeout: Math.min(timeoutMs, 5000) }).catch(() => {});
+
+    const finalPageUrl = page.url() || safeInitial.url;
+    await assertSafeUrlAndResolve(finalPageUrl);
 
     const html = await page.content();
     const httpStatus = response ? response.status() : 200;
@@ -118,7 +173,7 @@ const fetchRenderedHtml = async (url, timeoutMs = DEFAULT_TIMEOUT_MS) => {
     return {
       html,
       httpStatus,
-      finalUrl: page.url() || url,
+      finalUrl: finalPageUrl,
     };
   } catch (error) {
     if (error.name === 'TimeoutError' || String(error.message).toLowerCase().includes('timeout')) {

@@ -3,6 +3,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const websiteRoutes = require('./routes/websiteRoutes');
 const llmRoutes = require('./routes/llmRoutes');
+const agentRoutes = require('./routes/agentRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -44,6 +45,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/websites', websiteRoutes);
 app.use('/api/llm', llmRoutes);
+app.use('/api/agents', agentRoutes);
 
 // 404 and centralized error handling
 app.use(notFound);

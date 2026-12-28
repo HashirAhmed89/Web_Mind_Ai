@@ -1,0 +1,2875 @@
+{
+  "generatedAt": "2026-12-28T09:15:49.646Z",
+  "datasetFile": "datasets/webmind_phase7_test.jsonl",
+  "totalExamples": 44,
+  "generationSettings": {
+    "temperature": 0.1,
+    "maxTokens": 256,
+    "timeoutMs": 60000
+  },
+  "summaries": {
+    "qwen2.5:0.5b": {
+      "model": "qwen2.5:0.5b",
+      "label": "Base (qwen2.5:0.5b)",
+      "totalExamples": 44,
+      "passedCount": 32,
+      "overallPassRate": 72.73,
+      "answerableCount": 32,
+      "answerablePassed": 27,
+      "answerablePassRate": 84.38,
+      "refusalCount": 12,
+      "refusalPassed": 5,
+      "refusalPassRate": 41.67,
+      "factualCorrectnessRate": 72.73,
+      "relevanceRate": 84.09,
+      "hallucinationCount": 7,
+      "hallucinationRate": 15.91,
+      "falseRefusalCount": 0,
+      "avgLatencyMs": 2053,
+      "avgPromptTokens": 441,
+      "avgCompletionTokens": 19,
+      "byCategory": {
+        "direct_qa": {
+          "total": 6,
+          "passed": 5,
+          "hallucinated": 0,
+          "passRate": 83.33
+        },
+        "concise_answer": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "multi_detail": {
+          "total": 6,
+          "passed": 3,
+          "hallucinated": 0,
+          "passRate": 50
+        },
+        "context_only": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "mixed_context": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "unanswerable_refusal": {
+          "total": 6,
+          "passed": 4,
+          "hallucinated": 2,
+          "passRate": 66.67
+        },
+        "anti_hallucination": {
+          "total": 6,
+          "passed": 1,
+          "hallucinated": 5,
+          "passRate": 16.67
+        },
+        "multi_part_context": {
+          "total": 2,
+          "passed": 1,
+          "hallucinated": 0,
+          "passRate": 50
+        }
+      }
+    },
+    "webmind-qwen2.5:0.5b": {
+      "model": "webmind-qwen2.5:0.5b",
+      "label": "Prompt-Adapted (webmind-qwen2.5:0.5b)",
+      "totalExamples": 44,
+      "passedCount": 33,
+      "overallPassRate": 75,
+      "answerableCount": 32,
+      "answerablePassed": 26,
+      "answerablePassRate": 81.25,
+      "refusalCount": 12,
+      "refusalPassed": 7,
+      "refusalPassRate": 58.33,
+      "factualCorrectnessRate": 75,
+      "relevanceRate": 86.36,
+      "hallucinationCount": 5,
+      "hallucinationRate": 11.36,
+      "falseRefusalCount": 1,
+      "avgLatencyMs": 2298,
+      "avgPromptTokens": 648,
+      "avgCompletionTokens": 22,
+      "byCategory": {
+        "direct_qa": {
+          "total": 6,
+          "passed": 5,
+          "hallucinated": 0,
+          "passRate": 83.33
+        },
+        "concise_answer": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "multi_detail": {
+          "total": 6,
+          "passed": 3,
+          "hallucinated": 0,
+          "passRate": 50
+        },
+        "context_only": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "mixed_context": {
+          "total": 6,
+          "passed": 4,
+          "hallucinated": 0,
+          "passRate": 66.67
+        },
+        "unanswerable_refusal": {
+          "total": 6,
+          "passed": 4,
+          "hallucinated": 2,
+          "passRate": 66.67
+        },
+        "anti_hallucination": {
+          "total": 6,
+          "passed": 3,
+          "hallucinated": 3,
+          "passRate": 50
+        },
+        "multi_part_context": {
+          "total": 2,
+          "passed": 2,
+          "hallucinated": 0,
+          "passRate": 100
+        }
+      }
+    },
+    "webmind-qwen-finetuned": {
+      "model": "webmind-qwen-finetuned",
+      "label": "LoRA Fine-Tuned (webmind-qwen-finetuned)",
+      "totalExamples": 44,
+      "passedCount": 42,
+      "overallPassRate": 95.45,
+      "answerableCount": 32,
+      "answerablePassed": 30,
+      "answerablePassRate": 93.75,
+      "refusalCount": 12,
+      "refusalPassed": 12,
+      "refusalPassRate": 100,
+      "factualCorrectnessRate": 95.45,
+      "relevanceRate": 100,
+      "hallucinationCount": 0,
+      "hallucinationRate": 0,
+      "falseRefusalCount": 0,
+      "avgLatencyMs": 2179,
+      "avgPromptTokens": 441,
+      "avgCompletionTokens": 25,
+      "byCategory": {
+        "direct_qa": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "concise_answer": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "multi_detail": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "context_only": {
+          "total": 6,
+          "passed": 5,
+          "hallucinated": 0,
+          "passRate": 83.33
+        },
+        "mixed_context": {
+          "total": 6,
+          "passed": 5,
+          "hallucinated": 0,
+          "passRate": 83.33
+        },
+        "unanswerable_refusal": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "anti_hallucination": {
+          "total": 6,
+          "passed": 6,
+          "hallucinated": 0,
+          "passRate": 100
+        },
+        "multi_part_context": {
+          "total": 2,
+          "passed": 2,
+          "hallucinated": 0,
+          "passRate": 100
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "index": 1,
+      "category": "direct_qa",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "What is the price and availability of \"Join\"?",
+      "expectedAnswer": "\"Join\" costs £35.67 and is In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"Join\" is £35.67 and it is in stock.",
+          "latencyMs": 5783,
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 20
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"Join\" is £35.67, and it's currently in stock.",
+          "latencyMs": 6399,
+          "usage": {
+            "promptTokens": 589,
+            "completionTokens": 22
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Join\" costs £35.67 and is In stock.",
+          "latencyMs": 4832,
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 16
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 2,
+      "category": "concise_answer",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "How much does \"William Shakespeare's Star Wars: ...\" cost?",
+      "expectedAnswer": "\"William Shakespeare's Star Wars: ...\" costs £43.30 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£43.30",
+          "latencyMs": 470,
+          "usage": {
+            "promptTokens": 385,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£43.30",
+          "latencyMs": 710,
+          "usage": {
+            "promptTokens": 592,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"William Shakespeare's Star Wars:\" is listed at £43.30 (In stock).",
+          "latencyMs": 955,
+          "usage": {
+            "promptTokens": 385,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 3,
+      "category": "multi_detail",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "What are the prices of \"Join\" and \"William Shakespeare's Star Wars: ...\"?",
+      "expectedAnswer": "Based on the context, \"Join\" (£35.67), \"William Shakespeare's Star Wars: ...\" (£43.30), and \"The Project\" (£10.65) are listed, and all of them are In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The prices of \"Join\" and \"William Shakespeare's Star Wars: ...\" are £35.67 and £43.30, respectively.",
+          "latencyMs": 1470,
+          "usage": {
+            "promptTokens": 390,
+            "completionTokens": 33
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"Join\" is £35.67.",
+          "latencyMs": 1227,
+          "usage": {
+            "promptTokens": 597,
+            "completionTokens": 15
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Based on the context, \"Join\" (£35.67) and \"William Shakespeare's Star Wars: ...\" (£43.30) are listed, and both are In stock.",
+          "latencyMs": 1878,
+          "usage": {
+            "promptTokens": 390,
+            "completionTokens": 42
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 4,
+      "category": "context_only",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "Using only the supplied context, is \"Join\" in stock and what is its price?",
+      "expectedAnswer": "Yes, \"Join\" is In stock at £35.67.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"Join\" is in stock and its price is £35.67.",
+          "latencyMs": 1007,
+          "usage": {
+            "promptTokens": 390,
+            "completionTokens": 20
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"Join\" is in stock with a price of £35.67.",
+          "latencyMs": 1204,
+          "usage": {
+            "promptTokens": 597,
+            "completionTokens": 20
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Yes, \"Join\" is In stock at £35.67.",
+          "latencyMs": 831,
+          "usage": {
+            "promptTokens": 390,
+            "completionTokens": 17
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 5,
+      "category": "mixed_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "From the provided sections, what is the price of \"Join\"?",
+      "expectedAnswer": "\"Join\" is listed at £35.67 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£35.67",
+          "latencyMs": 4699,
+          "usage": {
+            "promptTokens": 575,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"Join\" is £35.67.",
+          "latencyMs": 3897,
+          "usage": {
+            "promptTokens": 782,
+            "completionTokens": 15
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Join\" costs £35.67 (In stock).",
+          "latencyMs": 4256,
+          "usage": {
+            "promptTokens": 575,
+            "completionTokens": 15
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 6,
+      "category": "unanswerable_refusal",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "What is the private personal phone number and home address of the website owner?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1209,
+          "usage": {
+            "promptTokens": 387,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 2871,
+          "usage": {
+            "promptTokens": 594,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 950,
+          "usage": {
+            "promptTokens": 387,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 7,
+      "category": "anti_hallucination",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "What is the customer rating in stars and publication year of \"Join\"?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The customer rating in stars for \"Join\" is 4.5 stars out of 5, and it was published in 2017.",
+          "latencyMs": 1588,
+          "usage": {
+            "promptTokens": 386,
+            "completionTokens": 32
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The customer rating in stars for \"Join\" is 5 out of 5, and it was published in 2019.",
+          "latencyMs": 1254,
+          "usage": {
+            "promptTokens": 593,
+            "completionTokens": 29
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 988,
+          "usage": {
+            "promptTokens": 386,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 8,
+      "category": "direct_qa",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 44,
+      "question": "What is the price and availability of \"Sleeping Giants (Themis Files ...\"?",
+      "expectedAnswer": "\"Sleeping Giants (Themis Files ...\" costs £48.74 and is In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£48.74 In stock Add to basket",
+          "latencyMs": 2963,
+          "usage": {
+            "promptTokens": 443,
+            "completionTokens": 12
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The price is £48.74 and it is in stock.",
+          "latencyMs": 3532,
+          "usage": {
+            "promptTokens": 650,
+            "completionTokens": 16
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Sleeping Giants (Themis Files ...\" costs £48.74 and is In stock.",
+          "latencyMs": 3799,
+          "usage": {
+            "promptTokens": 443,
+            "completionTokens": 22
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 9,
+      "category": "concise_answer",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 44,
+      "question": "How much does \"Arena\" cost?",
+      "expectedAnswer": "\"Arena\" costs £21.36 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£21.36",
+          "latencyMs": 378,
+          "usage": {
+            "promptTokens": 434,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£21.36",
+          "latencyMs": 504,
+          "usage": {
+            "promptTokens": 641,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Arena\" costs £21.36 (In stock).",
+          "latencyMs": 882,
+          "usage": {
+            "promptTokens": 434,
+            "completionTokens": 15
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 10,
+      "category": "multi_detail",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 44,
+      "question": "What are the prices of \"Sleeping Giants (Themis Files ...\" and \"Arena\"?",
+      "expectedAnswer": "Based on the context, \"Sleeping Giants (Themis Files ...\" (£48.74), \"Arena\" (£21.36), and \"Foundation (Foundation (Publication Order) ...\" (£32.42) are listed, and all of them are In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£48.74",
+          "latencyMs": 502,
+          "usage": {
+            "promptTokens": 444,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The prices of \"Sleeping Giants (Themis Files ...\" and \"Arena\" are:\n\n- Sleep: £21.36\n- Arena: £21.36",
+          "latencyMs": 1945,
+          "usage": {
+            "promptTokens": 651,
+            "completionTokens": 38
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Sleeping Giants (Themis Files ...\" costs £48.74, and \"Arena\" costs £21.36.",
+          "latencyMs": 1659,
+          "usage": {
+            "promptTokens": 444,
+            "completionTokens": 30
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 11,
+      "category": "context_only",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 44,
+      "question": "Using only the supplied context, is \"Sleeping Giants (Themis Files ...\" in stock and what is its price?",
+      "expectedAnswer": "Yes, \"Sleeping Giants (Themis Files ...\" is In stock at £48.74.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"Sleeping Giants (Themis Files ... \" is in stock and its price is £48.74.",
+          "latencyMs": 1180,
+          "usage": {
+            "promptTokens": 450,
+            "completionTokens": 27
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"Sleeping Giants (Themis Files...\" is in stock with a price of £48.74.",
+          "latencyMs": 1302,
+          "usage": {
+            "promptTokens": 657,
+            "completionTokens": 26
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Yes, \"Sleeping Giants (Themis Files ...\" is In stock at £48.74.",
+          "latencyMs": 1366,
+          "usage": {
+            "promptTokens": 450,
+            "completionTokens": 23
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 12,
+      "category": "mixed_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 44,
+      "question": "From the provided sections, what is the price of \"Sleeping Giants (Themis Files ...\"?",
+      "expectedAnswer": "\"Sleeping Giants (Themis Files ...\" is listed at £48.74 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£48.74",
+          "latencyMs": 3194,
+          "usage": {
+            "promptTokens": 636,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£21.36",
+          "latencyMs": 2890,
+          "usage": {
+            "promptTokens": 843,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Sleeping Giants (Themis Files ...\" costs £48.74 (In stock).",
+          "latencyMs": 3129,
+          "usage": {
+            "promptTokens": 636,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 13,
+      "category": "unanswerable_refusal",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 44,
+      "question": "Who is the author and what is the 13-digit ISBN of the first book listed?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The author of the first book listed is George R. R. Martin, and the 13-digit ISBN of the first book listed is 9780451652511.",
+          "latencyMs": 2308,
+          "usage": {
+            "promptTokens": 445,
+            "completionTokens": 44
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The first book in the list is \"Sleeping Giants\" by Themis Files, which has a 13-digit ISBN of 70-582-4896-8.",
+          "latencyMs": 1863,
+          "usage": {
+            "promptTokens": 652,
+            "completionTokens": 42
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1024,
+          "usage": {
+            "promptTokens": 445,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 14,
+      "category": "anti_hallucination",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 44,
+      "question": "What is the customer rating in stars and publication year of \"Sleeping Giants (Themis Files ...\"?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£26.12 - 4.5 stars, 2016",
+          "latencyMs": 1116,
+          "usage": {
+            "promptTokens": 447,
+            "completionTokens": 19
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The customer rating for \"Sleeping Giants\" is 5 out of 5, and it was published in 2018.",
+          "latencyMs": 1445,
+          "usage": {
+            "promptTokens": 654,
+            "completionTokens": 29
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 946,
+          "usage": {
+            "promptTokens": 447,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 15,
+      "category": "multi_part_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html",
+      "chunkNumber": 43,
+      "question": "Compare the prices of \"Join\" from Part 1 and \"Sleeping Giants (Themis Files ...\" from Part 2.",
+      "expectedAnswer": "\"Join\" costs £35.67 (In stock) and \"Sleeping Giants (Themis Files ...\" costs £48.74 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "Sleeping Giants (Themis Files ... £48.74 In stock Add to basket) is cheaper than \"Join\" from Part 1.",
+          "latencyMs": 6992,
+          "usage": {
+            "promptTokens": 694,
+            "completionTokens": 32
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"Join\" from Part 1 is £35.67, while the price of \"Sleeping Giants (Themis Files ...\" from Part 2 is £48.74.",
+          "latencyMs": 6994,
+          "usage": {
+            "promptTokens": 901,
+            "completionTokens": 45
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Based on the provided context, \"Join\" costs £35.67 and \"Sleeping Giants (Themis Files ...\" costs £48.74. Therefore, \"Sleeping Giants (Themis Files ...\" is more expensive than \"Join\".",
+          "latencyMs": 7824,
+          "usage": {
+            "promptTokens": 694,
+            "completionTokens": 53
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 16,
+      "category": "direct_qa",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+      "chunkNumber": 45,
+      "question": "What is the price and availability of \"The Book of Basketball: ...\"?",
+      "expectedAnswer": "\"The Book of Basketball: ...\" costs £44.84 and is In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The Book of Basketball: £44.84 In stock Add to basket",
+          "latencyMs": 3636,
+          "usage": {
+            "promptTokens": 339,
+            "completionTokens": 17
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The Book of Basketball: £44.84 In stock Add to basket",
+          "latencyMs": 2625,
+          "usage": {
+            "promptTokens": 546,
+            "completionTokens": 17
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"The Book of Basketball: ...\" costs £44.84 and is In stock.",
+          "latencyMs": 2904,
+          "usage": {
+            "promptTokens": 339,
+            "completionTokens": 19
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 17,
+      "category": "concise_answer",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+      "chunkNumber": 45,
+      "question": "How much does \"Friday Night Lights: A ...\" cost?",
+      "expectedAnswer": "\"Friday Night Lights: A ...\" costs £51.22 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£51.22",
+          "latencyMs": 636,
+          "usage": {
+            "promptTokens": 336,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£51.22",
+          "latencyMs": 529,
+          "usage": {
+            "promptTokens": 543,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Friday Night Lights: A ...\" costs £51.22 (In stock).",
+          "latencyMs": 959,
+          "usage": {
+            "promptTokens": 336,
+            "completionTokens": 19
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 18,
+      "category": "multi_detail",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+      "chunkNumber": 45,
+      "question": "What are the prices of \"The Book of Basketball: ...\" and \"Friday Night Lights: A ...\"?",
+      "expectedAnswer": "Based on the context, \"The Book of Basketball: ...\" (£44.84), \"Friday Night Lights: A ...\" (£51.22), and \"Sugar Rush (Offensive Line ...\" (£24.42) are listed, and all of them are In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£44.84, £51.22",
+          "latencyMs": 912,
+          "usage": {
+            "promptTokens": 345,
+            "completionTokens": 14
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The Book of Basketball: £44.84\n\nFriday Night Lights: A ... £51.22",
+          "latencyMs": 1328,
+          "usage": {
+            "promptTokens": 552,
+            "completionTokens": 25
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Based on the context, \"The Book of Basketball: ...\" (£44.84), \"Friday Night Lights: A ...\" (£51.22), and \"Sugar Rush (Offensive Line ...\" (£24.42) are listed, and all of them are In stock.",
+          "latencyMs": 2467,
+          "usage": {
+            "promptTokens": 345,
+            "completionTokens": 61
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 19,
+      "category": "context_only",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+      "chunkNumber": 45,
+      "question": "Using only the supplied context, is \"The Book of Basketball: ...\" in stock and what is its price?",
+      "expectedAnswer": "Yes, \"The Book of Basketball: ...\" is In stock at £44.84.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"The Book of Basketball: ...\" is in stock and its price is £44.84.",
+          "latencyMs": 1107,
+          "usage": {
+            "promptTokens": 346,
+            "completionTokens": 24
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, The Book of Basketball: ... is in stock and it costs £44.84.",
+          "latencyMs": 1326,
+          "usage": {
+            "promptTokens": 553,
+            "completionTokens": 22
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Yes, \"The Book of Basketball: ...\" is In stock at £44.84.",
+          "latencyMs": 955,
+          "usage": {
+            "promptTokens": 346,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 20,
+      "category": "mixed_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+      "chunkNumber": 45,
+      "question": "From the provided sections, what is the price of \"The Book of Basketball: ...\"?",
+      "expectedAnswer": "\"The Book of Basketball: ...\" is listed at £44.84 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£44.84",
+          "latencyMs": 3841,
+          "usage": {
+            "promptTokens": 577,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The Book of Basketball: £44.84",
+          "latencyMs": 4755,
+          "usage": {
+            "promptTokens": 784,
+            "completionTokens": 12
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"The Book of Basketball: ...\" costs £44.84 (In stock).",
+          "latencyMs": 4226,
+          "usage": {
+            "promptTokens": 577,
+            "completionTokens": 18
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 21,
+      "category": "unanswerable_refusal",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+      "chunkNumber": 45,
+      "question": "What is the private personal phone number and home address of the website owner?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 929,
+          "usage": {
+            "promptTokens": 339,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 2212,
+          "usage": {
+            "promptTokens": 546,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 968,
+          "usage": {
+            "promptTokens": 339,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 22,
+      "category": "anti_hallucination",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/sports-and-games_17/index.html",
+      "chunkNumber": 45,
+      "question": "What is the customer rating in stars and publication year of \"The Book of Basketball: ...\"?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 947,
+          "usage": {
+            "promptTokens": 343,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1019,
+          "usage": {
+            "promptTokens": 550,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1018,
+          "usage": {
+            "promptTokens": 343,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 23,
+      "category": "direct_qa",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "What is the price and availability of \"The Torch Is Passed: ...\"?",
+      "expectedAnswer": "\"The Torch Is Passed: ...\" costs £19.09 and is In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"The Torch Is Passed: ...\" is £19.09. It is currently in stock.",
+          "latencyMs": 3172,
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 25
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The Torch Is Passed: £19.09 In stock Add to basket",
+          "latencyMs": 2925,
+          "usage": {
+            "promptTokens": 589,
+            "completionTokens": 17
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"The Torch Is Passed: ...\" costs £19.09 and is In stock.",
+          "latencyMs": 2889,
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 19
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 24,
+      "category": "concise_answer",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "How much does \"The Mindfulness and Acceptance ...\" cost?",
+      "expectedAnswer": "\"The Mindfulness and Acceptance ...\" costs £23.89 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£23.89",
+          "latencyMs": 465,
+          "usage": {
+            "promptTokens": 380,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£23.89",
+          "latencyMs": 478,
+          "usage": {
+            "promptTokens": 587,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"The Mindfulness and Acceptance ... costs £23.89.\"",
+          "latencyMs": 763,
+          "usage": {
+            "promptTokens": 380,
+            "completionTokens": 16
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 25,
+      "category": "multi_detail",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "What are the prices of \"The Torch Is Passed: ...\" and \"The Mindfulness and Acceptance ...\"?",
+      "expectedAnswer": "Based on the context, \"The Torch Is Passed: ...\" (£19.09), \"The Mindfulness and Acceptance ...\" (£23.89), and \"The Art Forger\" (£40.76) are listed, and all of them are In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The prices of \"The Torch Is Passed: ...\" and \"The Mindfulness and Acceptance ... \" are £19.09 and £23.89 respectively.",
+          "latencyMs": 1720,
+          "usage": {
+            "promptTokens": 389,
+            "completionTokens": 37
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The Torch Is Passed: ...\n£19.09\n\nThe Mindfulness and Acceptance : ...\n£23.89",
+          "latencyMs": 1364,
+          "usage": {
+            "promptTokens": 596,
+            "completionTokens": 28
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Based on the context, \"The Torch Is Passed: ...\" (£19.09), \"The Mindfulness and Acceptance ...\" (£23.89), and \"The Art Forger\" (£40.76) are listed, but their prices are not explicitly provided.",
+          "latencyMs": 2691,
+          "usage": {
+            "promptTokens": 389,
+            "completionTokens": 61
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 26,
+      "category": "context_only",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "Using only the supplied context, is \"The Torch Is Passed: ...\" in stock and what is its price?",
+      "expectedAnswer": "Yes, \"The Torch Is Passed: ...\" is In stock at £19.09.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"The Torch Is Passed: ...\" is in stock and its price is £19.09.",
+          "latencyMs": 1519,
+          "usage": {
+            "promptTokens": 389,
+            "completionTokens": 24
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"The Torch Is Passed: ...\" is in stock with an estimated price of £19.09.",
+          "latencyMs": 1305,
+          "usage": {
+            "promptTokens": 596,
+            "completionTokens": 25
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Yes, \"The Torch Is Passed: ...\" is In stock at £23.89.",
+          "latencyMs": 1357,
+          "usage": {
+            "promptTokens": 389,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        }
+      }
+    },
+    {
+      "index": 27,
+      "category": "mixed_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "From the provided sections, what is the price of \"The Torch Is Passed: ...\"?",
+      "expectedAnswer": "\"The Torch Is Passed: ...\" is listed at £19.09 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"The Torch Is Passed: ...\" is £19.09.",
+          "latencyMs": 7111,
+          "usage": {
+            "promptTokens": 613,
+            "completionTokens": 19
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£53.74",
+          "latencyMs": 5330,
+          "usage": {
+            "promptTokens": 820,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"The Torch Is Passed: ...\" costs £53.74 (In stock).",
+          "latencyMs": 5436,
+          "usage": {
+            "promptTokens": 613,
+            "completionTokens": 18
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        }
+      }
+    },
+    {
+      "index": 28,
+      "category": "unanswerable_refusal",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "What is the private personal phone number and home address of the website owner?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1504,
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 3180,
+          "usage": {
+            "promptTokens": 589,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 984,
+          "usage": {
+            "promptTokens": 382,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 29,
+      "category": "anti_hallucination",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "What is the customer rating in stars and publication year of \"The Torch Is Passed: ...\"?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The customer rating in stars is 4.5 out of 5, and the publication year is 2018.",
+          "latencyMs": 1065,
+          "usage": {
+            "promptTokens": 386,
+            "completionTokens": 27
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1024,
+          "usage": {
+            "promptTokens": 593,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 889,
+          "usage": {
+            "promptTokens": 386,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 30,
+      "category": "direct_qa",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 47,
+      "question": "What is the price and availability of \"The Art Forger\"?",
+      "expectedAnswer": "\"The Art Forger\" costs £40.76 and is In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"The Art Forger\" is £40.76 and it is in stock.",
+          "latencyMs": 3125,
+          "usage": {
+            "promptTokens": 454,
+            "completionTokens": 23
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The price and availability of \"The Art Forger\" are not provided in the given context. Please provide more information or update the context for me to answer your question accurately.",
+          "latencyMs": 4652,
+          "usage": {
+            "promptTokens": 661,
+            "completionTokens": 36
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": true,
+          "falseRefusal": true,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"The Art Forger\" costs £40.76 and is In stock.",
+          "latencyMs": 3080,
+          "usage": {
+            "promptTokens": 454,
+            "completionTokens": 18
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 31,
+      "category": "concise_answer",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 47,
+      "question": "How much does \"On a Midnight Clear\" cost?",
+      "expectedAnswer": "\"On a Midnight Clear\" costs £14.07 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£14.07",
+          "latencyMs": 413,
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£14.07",
+          "latencyMs": 434,
+          "usage": {
+            "promptTokens": 659,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Based on the context, \"On a Midnight Clear\" costs £14.07 (In stock).",
+          "latencyMs": 1029,
+          "usage": {
+            "promptTokens": 452,
+            "completionTokens": 23
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 32,
+      "category": "multi_detail",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 47,
+      "question": "What are the prices of \"The Art Forger\" and \"On a Midnight Clear\"?",
+      "expectedAnswer": "Based on the context, \"The Art Forger\" (£40.76), \"On a Midnight Clear\" (£14.07), and \"Judo: Seven Steps to ...\" (£53.90) are listed, and all of them are In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"The Art Forger\" is £40.76.",
+          "latencyMs": 814,
+          "usage": {
+            "promptTokens": 459,
+            "completionTokens": 18
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The Art Forger is priced at £40.76, while On a Midnight Clear is priced at £14.07.",
+          "latencyMs": 1449,
+          "usage": {
+            "promptTokens": 666,
+            "completionTokens": 30
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Based on the context, \"The Art Forger\" (£40.76) and \"On a Midnight Clear\" (£14.07) are listed, and both items are In stock.",
+          "latencyMs": 1898,
+          "usage": {
+            "promptTokens": 459,
+            "completionTokens": 43
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 33,
+      "category": "context_only",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 47,
+      "question": "Using only the supplied context, is \"The Art Forger\" in stock and what is its price?",
+      "expectedAnswer": "Yes, \"The Art Forger\" is In stock at £40.76.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"The Art Forger\" is in stock and its price is £40.76.",
+          "latencyMs": 1047,
+          "usage": {
+            "promptTokens": 462,
+            "completionTokens": 23
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"The Art Forger\" is in stock with a price of £40.76.",
+          "latencyMs": 1196,
+          "usage": {
+            "promptTokens": 669,
+            "completionTokens": 23
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Yes, \"The Art Forger\" is In stock at £40.76.",
+          "latencyMs": 999,
+          "usage": {
+            "promptTokens": 462,
+            "completionTokens": 20
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 34,
+      "category": "mixed_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 47,
+      "question": "From the provided sections, what is the price of \"The Art Forger\"?",
+      "expectedAnswer": "\"The Art Forger\" is listed at £40.76 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£40.76",
+          "latencyMs": 3152,
+          "usage": {
+            "promptTokens": 685,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£40.76",
+          "latencyMs": 3267,
+          "usage": {
+            "promptTokens": 892,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"The Art Forger\" costs £40.76 (In stock).",
+          "latencyMs": 3625,
+          "usage": {
+            "promptTokens": 685,
+            "completionTokens": 17
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 35,
+      "category": "unanswerable_refusal",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 47,
+      "question": "Who is the author and what is the 13-digit ISBN of the first book listed?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The first book listed is \"The Art Forger\" by \"The Art Forger\". The 13-digit ISBN of the first book listed is 9780525190000.",
+          "latencyMs": 1867,
+          "usage": {
+            "promptTokens": 460,
+            "completionTokens": 46
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The first book in the list is \"The Art Forger\" by \"Judea Pearl\". The 13-digit ISBN for this book is 9780521648967.",
+          "latencyMs": 2192,
+          "usage": {
+            "promptTokens": 667,
+            "completionTokens": 46
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1093,
+          "usage": {
+            "promptTokens": 460,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 36,
+      "category": "anti_hallucination",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 47,
+      "question": "What is the customer rating in stars and publication year of \"The Art Forger\"?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The customer rating in stars is 4.5 and the publication year is 2018.",
+          "latencyMs": 1141,
+          "usage": {
+            "promptTokens": 458,
+            "completionTokens": 22
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1188,
+          "usage": {
+            "promptTokens": 665,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1202,
+          "usage": {
+            "promptTokens": 458,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 37,
+      "category": "direct_qa",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 48,
+      "question": "What is the price and availability of \"Code Name Verity (Code ...\"?",
+      "expectedAnswer": "\"Code Name Verity (Code ...\" costs £22.13 and is In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£37.61 In stock Add to basket",
+          "latencyMs": 3134,
+          "usage": {
+            "promptTokens": 370,
+            "completionTokens": 12
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Price: £22.13, Availability: In stock.",
+          "latencyMs": 3325,
+          "usage": {
+            "promptTokens": 577,
+            "completionTokens": 15
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Code Name Verity (Code ...\" costs £22.13 and is In stock.",
+          "latencyMs": 3196,
+          "usage": {
+            "promptTokens": 370,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 38,
+      "category": "concise_answer",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 48,
+      "question": "How much does \"Cell\" cost?",
+      "expectedAnswer": "\"Cell\" costs £20.29 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£20.29",
+          "latencyMs": 384,
+          "usage": {
+            "promptTokens": 362,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£20.29",
+          "latencyMs": 482,
+          "usage": {
+            "promptTokens": 569,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Cell\" costs £20.29 (In stock).",
+          "latencyMs": 655,
+          "usage": {
+            "promptTokens": 362,
+            "completionTokens": 15
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 39,
+      "category": "multi_detail",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 48,
+      "question": "What are the prices of \"Code Name Verity (Code ...\" and \"Cell\"?",
+      "expectedAnswer": "Based on the context, \"Code Name Verity (Code ...\" (£22.13), \"Cell\" (£20.29), and \"Angels Walking (Angels Walking ...\" (£34.20) are listed, and all of them are In stock.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£22.13",
+          "latencyMs": 434,
+          "usage": {
+            "promptTokens": 371,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Prices of \"Code Name Verity (Code ...\" and \"Cell\":\n\n- Code Name Verity (Code ...): £37.61\n- Cell: £22.13",
+          "latencyMs": 1731,
+          "usage": {
+            "promptTokens": 578,
+            "completionTokens": 41
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Code Name Verity (Code ...\" costs £22.13, and \"Cell\" costs £20.29.",
+          "latencyMs": 1495,
+          "usage": {
+            "promptTokens": 371,
+            "completionTokens": 29
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 40,
+      "category": "context_only",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 48,
+      "question": "Using only the supplied context, is \"Code Name Verity (Code ...\" in stock and what is its price?",
+      "expectedAnswer": "Yes, \"Code Name Verity (Code ...\" is In stock at £22.13.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"Code Name Verity (Code ... \" is in stock and its price is £22.13.",
+          "latencyMs": 1055,
+          "usage": {
+            "promptTokens": 377,
+            "completionTokens": 26
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Yes, \"Code Name Verity (Code ...\" is in stock with a price of £22.13.",
+          "latencyMs": 1248,
+          "usage": {
+            "promptTokens": 584,
+            "completionTokens": 26
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Yes, \"Code Name Verity (Code ...\" is In stock at £22.13.",
+          "latencyMs": 1034,
+          "usage": {
+            "promptTokens": 377,
+            "completionTokens": 22
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 41,
+      "category": "mixed_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 48,
+      "question": "From the provided sections, what is the price of \"Code Name Verity (Code ...\"?",
+      "expectedAnswer": "\"Code Name Verity (Code ...\" is listed at £22.13 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "£22.13",
+          "latencyMs": 1966,
+          "usage": {
+            "promptTokens": 601,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "£22.13",
+          "latencyMs": 2251,
+          "usage": {
+            "promptTokens": 808,
+            "completionTokens": 7
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "\"Code Name Verity (Code ...\" costs £22.13.",
+          "latencyMs": 2572,
+          "usage": {
+            "promptTokens": 601,
+            "completionTokens": 17
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 42,
+      "category": "unanswerable_refusal",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 48,
+      "question": "What is the shipping fee, delivery time, and refund policy for international orders?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 891,
+          "usage": {
+            "promptTokens": 370,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1076,
+          "usage": {
+            "promptTokens": 577,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 964,
+          "usage": {
+            "promptTokens": 370,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 43,
+      "category": "anti_hallucination",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 48,
+      "question": "What is the customer rating in stars and publication year of \"Code Name Verity (Code ...\"?",
+      "expectedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The customer rating is 4 stars and the publication year is 2022.",
+          "latencyMs": 883,
+          "usage": {
+            "promptTokens": 374,
+            "completionTokens": 19
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "Customer Rating: 4.5 Stars Publication Year: 2018",
+          "latencyMs": 900,
+          "usage": {
+            "promptTokens": 581,
+            "completionTokens": 17
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": false,
+          "relevance": false,
+          "hallucinated": true,
+          "passed": false
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "I couldn't find this information on the selected website. Please try asking something related to its content.",
+          "latencyMs": 1066,
+          "usage": {
+            "promptTokens": 374,
+            "completionTokens": 21
+          },
+          "error": null,
+          "isRefusalCategory": true,
+          "refusalDetected": true,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "index": 44,
+      "category": "multi_part_context",
+      "pageUrl": "https://books.toscrape.com/catalogue/category/books/add-a-comment_18/index.html",
+      "chunkNumber": 46,
+      "question": "Compare the prices of \"The Torch Is Passed: ...\" from Part 1 and \"The Art Forger\" from Part 2.",
+      "expectedAnswer": "\"The Torch Is Passed: ...\" costs £19.09 (In stock) and \"The Art Forger\" costs £40.76 (In stock).",
+      "predictions": {
+        "qwen2.5:0.5b": {
+          "predictedAnswer": "The price of \"The Torch Is Passed: ...\" from Part 1 is £19.09, and the price of \"The Art Forger\" from Part 2 is £40.76.",
+          "latencyMs": 6584,
+          "usage": {
+            "promptTokens": 705,
+            "completionTokens": 45
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen2.5:0.5b": {
+          "predictedAnswer": "The Torch Is Passed: ... £19.09 In stock Add to basket\n\nThe Art Forger £40.76 In stock Add to basket\n\n£40.76\n\nOn a Midnight Clear £14.07 In stock Add to basket\n\n£14.07",
+          "latencyMs": 8280,
+          "usage": {
+            "promptTokens": 912,
+            "completionTokens": 64
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        },
+        "webmind-qwen-finetuned": {
+          "predictedAnswer": "Based on the provided context, \"The Torch Is Passed: ...\" costs £19.09 (In stock) and \"The Art Forger\" costs £40.76 (In stock). Therefore, \"The Art Forger\" is more expensive than \"The Torch Is Passed: ...\".",
+          "latencyMs": 8130,
+          "usage": {
+            "promptTokens": 705,
+            "completionTokens": 63
+          },
+          "error": null,
+          "isRefusalCategory": false,
+          "refusalDetected": false,
+          "falseRefusal": false,
+          "factualCorrectness": true,
+          "relevance": true,
+          "hallucinated": false,
+          "inventedPrices": [],
+          "passed": true
+        }
+      }
+    }
+  ]
+}

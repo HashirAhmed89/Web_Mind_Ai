@@ -51,7 +51,12 @@ const extractWebsite = async (req, res, next) => {
         pageErrors: result.pageErrors,
       });
     } catch (extractErr) {
-      const statusCode = extractErr.code === 'EXTRACTION_TIMEOUT' ? 504 : 502;
+      const statusCode =
+        extractErr.code === 'EXTRACTION_TIMEOUT'
+          ? 504
+          : extractErr.statusCode && extractErr.statusCode >= 400 && extractErr.statusCode < 500
+            ? extractErr.statusCode
+            : 502;
       const updatedWebsite = await Website.findById(website._id);
 
       return res.status(statusCode).json({

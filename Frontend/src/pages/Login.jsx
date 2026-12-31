@@ -1,120 +1,108 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import AuthCard from "../components/AuthCard.jsx";
-import FormInput from "../components/FormInput.jsx";
-import PasswordInput from "../components/PasswordInput.jsx";
-import { validateLogin } from "../utils/authValidation.js";
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { getApiErrorMessage } from '../services/api';
+import { BrandIcon } from '../components/Icons';
 
-const initialValues = { email: "", password: "" };
+export const Login = () => {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from?.pathname || '/dashboard';
 
-export default function Login() {
-  const [values, setValues] = useState(initialValues);
-  const [rememberMe, setRememberMe] = useState(false);
-  const [attempted, setAttempted] = useState(false);
+  const [form, setForm] = useState({ email: '', password: '' });
+  const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [message, setMessage] = useState(null);
-  const timeoutRef = useRef(null);
-  const errors = attempted ? validateLogin(values) : {};
 
-  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (serverError) setServerError('');
+  };
 
-  function updateField(field, value) {
-    setValues((current) => ({ ...current, [field]: value }));
-    setMessage(null);
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    setAttempted(true);
-
-    if (Object.keys(validateLogin(values)).length > 0) {
-      setMessage({
-        type: "error",
-        text: "Please check the highlighted fields and try again.",
-      });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const email = form.email.trim();
+    if (!email || !form.password) {
+      setServerError('Please enter both your email address and password.');
       return;
     }
 
     setSubmitting(true);
-    setMessage(null);
-    timeoutRef.current = window.setTimeout(() => {
+    setServerError('');
+    try {
+      await login({ email, password: form.password });
+      navigate(redirectTo, { replace: true });
+    } catch (error) {
+      setServerError(getApiErrorMessage(error, 'Invalid email or password.'));
+    } finally {
       setSubmitting(false);
-      setMessage({
-        type: "info",
-        text: "Authentication is not connected yet. Your details were not sent.",
-      });
-    }, 650);
-  }
+    }
+  };
 
   return (
-    <AuthCard
-      description="Sign in to continue using WebMind AI."
-      eyebrow="WELCOME BACK"
-      footer={
-        <>
-          Don&apos;t have an account? <Link to="/register">Create an account</Link>
-        </>
-      }
-      title="Welcome back"
-    >
-      <form className="auth-form" noValidate onSubmit={handleSubmit}>
-        <FormInput
-          autoComplete="email"
-          disabled={submitting}
-          error={errors.email}
-          id="login-email"
-          label="Email address"
-          name="email"
-          onChange={(value) => updateField("email", value)}
-          placeholder="you@example.com"
-          type="email"
-          value={values.email}
-        />
-        <PasswordInput
-          autoComplete="current-password"
-          disabled={submitting}
-          error={errors.password}
-          id="login-password"
-          label="Password"
-          name="password"
-          onChange={(value) => updateField("password", value)}
-          placeholder="Enter your password"
-          value={values.password}
-        />
-        <div className="auth-options">
-          <label className="remember-control">
-            <input
-              checked={rememberMe}
-              disabled={submitting}
-              name="rememberMe"
-              onChange={(event) => setRememberMe(event.target.checked)}
-              type="checkbox"
-            />
-            <span>Remember me</span>
-          </label>
-          <button
-            className="auth-hint"
-            disabled={submitting}
-            onClick={() =>
-              setMessage({
-                type: "info",
-                text: "Password recovery is not connected yet.",
-              })
-            }
-            type="button"
-          >
-            Forgot password?
-          </button>
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-logo">
+          <Link to="/" className="brand">
+            <span className="brand-mark">
+              <BrandIcon size={18} />
+            </span>
+            <span>WebMind AI</span>
+          </Link>
         </div>
-        {message && (
-          <p className={`auth-message ${message.type}`} role="status">
-            {message.text}
-          </p>
+
+        <h1 className="auth-title">Welcome back</h1>
+        <p className="auth-subtitle">Sign in to manage your websites and chat with AI.</p>
+
+        {serverError && (
+          <div className="alert alert-error" role="alert">
+            <span>{serverError}</span>
+          </div>
         )}
-        <button className="button auth-submit" disabled={submitting} type="submit">
-          {submitting ? "Signing in…" : "Log in"}
-        </button>
-      </form>
-    </AuthCard>
+
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="form-group">
+            <label htmlFor="login-email" className="form-label">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              className="form-input"
+              placeholder="you@example.com"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="login-password" className="form-label">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              className="form-input"
+              placeholder="Enter your password"
+              value={form.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
+            {submitting ? 'Signing in...' : 'Sign in'}
+          </button>
+        </form>
+
+        <p className="auth-footer">
+          Don&apos;t have an account? <Link to="/register">Create one</Link>
+        </p>
+      </div>
+    </div>
   );
-}
+};
+
+export default Login;

@@ -1,40 +1,43 @@
-import { Navigate, Route, Routes } from "react-router-dom";
-import DashboardLayout from "./layouts/DashboardLayout.jsx";
-import AppLayout from "./layouts/AppLayout.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
-import Chat from "./pages/Chat.jsx";
-import ChatHistory from "./pages/ChatHistory.jsx";
-import Login from "./pages/Login.jsx";
-import NotFound from "./pages/NotFound.jsx";
-import Register from "./pages/Register.jsx";
-import WebsitesPage from "./pages/WebsitesPage.jsx";
-import WorkspaceSection from "./pages/WorkspaceSection.jsx";
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import AppLayout from './components/AppLayout';
+import Landing from './pages/Landing';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import Websites from './pages/Websites';
+import WebsiteDetails from './pages/WebsiteDetails';
+import Chat from './pages/Chat';
+import ChatHistory from './pages/ChatHistory';
+import Profile from './pages/Profile';
+import NotFound from './pages/NotFound';
 
-export default function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
-      <Route element={<AppLayout />}>
+const ProtectedPage = ({ children }) => (
+  <ProtectedRoute>
+    <AppLayout>{children}</AppLayout>
+  </ProtectedRoute>
+);
+
+export const App = () => (
+  <AuthProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+
+        <Route path="/dashboard" element={<ProtectedPage><Dashboard /></ProtectedPage>} />
+        <Route path="/websites" element={<ProtectedPage><Websites /></ProtectedPage>} />
+        <Route path="/websites/:id" element={<ProtectedPage><WebsiteDetails /></ProtectedPage>} />
+        <Route path="/chat" element={<ProtectedPage><Chat /></ProtectedPage>} />
+        <Route path="/history" element={<ProtectedPage><ChatHistory /></ProtectedPage>} />
+        <Route path="/profile" element={<ProtectedPage><Profile /></ProtectedPage>} />
+
         <Route path="*" element={<NotFound />} />
-      </Route>
-      <Route path="/dashboard" element={<DashboardLayout />}>
-        <Route index element={<Dashboard />} />
-        <Route path="chat" element={<Chat />} />
-        <Route path="history" element={<ChatHistory />} />
-        <Route path="websites" element={<WebsitesPage />} />
-        <Route
-          path="settings"
-          element={
-            <WorkspaceSection
-              icon="settings"
-              title="Settings"
-              description="Workspace preferences will be available here."
-            />
-          }
-        />
-      </Route>
-    </Routes>
-  );
-}
+      </Routes>
+    </BrowserRouter>
+  </AuthProvider>
+);
+
+export default App;

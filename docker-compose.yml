@@ -1,0 +1,62 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - webmind_mongo_data:/data/db
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - webmind_ollama_data:/root/.ollama
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - mongo
+      - ollama
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGO_URI: mongodb://mongo:27017/webmind_ai
+      JWT_SECRET: ${JWT_SECRET:-change_this_to_a_strong_production_secret}
+      JWT_EXPIRES_IN: 7d
+      CORS_ORIGIN: http://localhost:8080,http://localhost:5173
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: webmind-qwen-finetuned
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: gemini-3.5-flash-lite
+      LLM_TIMEOUT_MS: 60000
+      LLM_TEMPERATURE: 0.2
+      LLM_MAX_TOKENS: 1024
+      EMBEDDING_PROVIDER: gemini
+      GEMINI_EMBEDDING_MODEL: gemini-embedding-001
+      GEMINI_EMBEDDING_DIMENSIONS: 768
+      EMBEDDING_TIMEOUT_MS: 60000
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  webmind_mongo_data:
+  webmind_ollama_data:

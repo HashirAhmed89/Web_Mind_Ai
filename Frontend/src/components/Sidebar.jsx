@@ -1,55 +1,119 @@
-import { Link, NavLink } from "react-router-dom";
-import Icon from "./Icon.jsx";
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import {
+  BrandIcon,
+  ChatIcon,
+  CloseIcon,
+  DashboardIcon,
+  GlobeIcon,
+  HistoryIcon,
+  LogoutIcon,
+  UserIcon,
+} from './Icons';
 
-const navigationItems = [
-  { label: "Dashboard", path: "/dashboard", icon: "dashboard", end: true },
-  { label: "My Websites", path: "/dashboard/websites", icon: "globe" },
-  { label: "AI Chat", path: "/dashboard/chat", icon: "chat" },
-  { label: "Chat History", path: "/dashboard/history", icon: "history" },
-  { label: "Settings", path: "/dashboard/settings", icon: "settings" },
-];
+export const Sidebar = ({ open, onClose }) => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
-export default function Sidebar() {
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
+
+  const initials = (user?.name || user?.email || 'U')
+    .split(/\s+/)
+    .map((part) => part[0]?.toUpperCase())
+    .slice(0, 2)
+    .join('');
+
   return (
-    <aside className="dashboard-sidebar">
-      <Link className="sidebar-brand" to="/dashboard">
-        <span className="brand-mark" aria-hidden="true">
-          W
-        </span>
-        <span>WebMind AI</span>
-      </Link>
-
-      <nav className="sidebar-nav" aria-label="Workspace navigation">
-        {navigationItems.map(({ label, path, icon, end }) => (
-          <NavLink
-            className={({ isActive }) =>
-              `sidebar-link${isActive ? " active" : ""}`
-            }
-            end={end}
-            key={path}
-            to={path}
+    <>
+      <div
+        className={`sidebar-backdrop${open ? ' open' : ''}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <aside className={`sidebar${open ? ' open' : ''}`} aria-label="Main navigation">
+        <div className="sidebar-header">
+          <Link to="/dashboard" className="brand" onClick={onClose}>
+            <span className="brand-mark">
+              <BrandIcon size={18} />
+            </span>
+            <span>WebMind AI</span>
+          </Link>
+          <button
+            type="button"
+            className="sidebar-close"
+            onClick={onClose}
+            aria-label="Close navigation menu"
           >
-            <Icon name={icon} />
-            <span>{label}</span>
-          </NavLink>
-        ))}
-      </nav>
-
-      <div className="sidebar-footer">
-        <div className="workspace-profile">
-          <span className="workspace-avatar" aria-hidden="true">
-            W
-          </span>
-          <span className="workspace-profile-copy">
-            <strong>WebMind workspace</strong>
-            <span>Preview mode</span>
-          </span>
+            <CloseIcon size={20} />
+          </button>
         </div>
-        <Link className="sidebar-link logout-link" to="/login">
-          <Icon name="logout" />
-          <span>Logout</span>
-        </Link>
-      </div>
-    </aside>
+
+        <nav className="sidebar-nav">
+          <NavLink
+            to="/dashboard"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={onClose}
+          >
+            <DashboardIcon size={18} />
+            <span>Dashboard</span>
+          </NavLink>
+          <NavLink
+            to="/websites"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={onClose}
+          >
+            <GlobeIcon size={18} />
+            <span>Websites</span>
+          </NavLink>
+          <NavLink
+            to="/chat"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={onClose}
+          >
+            <ChatIcon size={18} />
+            <span>AI Chat</span>
+          </NavLink>
+          <NavLink
+            to="/history"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={onClose}
+          >
+            <HistoryIcon size={18} />
+            <span>Chat History</span>
+          </NavLink>
+          <NavLink
+            to="/profile"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={onClose}
+          >
+            <UserIcon size={18} />
+            <span>Profile</span>
+          </NavLink>
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="sidebar-user">
+            <div className="user-avatar" aria-hidden="true">{initials}</div>
+            <div className="user-meta">
+              <div className="user-name">{user?.name || 'User'}</div>
+              <div className="user-email">{user?.email || ''}</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-block btn-sm"
+            onClick={handleLogout}
+          >
+            <LogoutIcon size={15} />
+            <span>Log out</span>
+          </button>
+        </div>
+      </aside>
+    </>
   );
-}
+};
+
+export default Sidebar;

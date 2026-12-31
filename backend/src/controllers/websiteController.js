@@ -2,7 +2,10 @@ const mongoose = require('mongoose');
 const Website = require('../models/Website');
 const ExtractedPage = require('../models/ExtractedPage');
 const TextChunk = require('../models/TextChunk');
+const StructuredRecord = require('../models/StructuredRecord');
+const CrawlJob = require('../models/CrawlJob');
 const { validateAndNormalizeUrl } = require('../utils/urlValidator');
+const { triggerBackgroundCrawl } = require('../services/crawlJobService');
 
 /**
  * Submit a new website URL for the authenticated user.
@@ -53,11 +56,18 @@ const createWebsite = async (req, res, next) => {
       normalizedUrl: validation.normalizedUrl,
       title: trimmedTitle || validation.hostname,
       status: 'pending',
+      processingStage: 'pending',
     });
+
+    // Kick off website-wide background crawl, structured extraction, and incremental indexing
+    const autoProcessingStarted = triggerBackgroundCrawl(req.user._id, website._id);
 
     return res.status(201).json({
       success: true,
-      message: 'Website submitted successfully',
+      message: autoProcessingStarted
+        ? 'Website submitted successfully. Automatic processing has started.'
+        : 'Website submitted successfully',
+      autoProcessingStarted,
       website,
     });
   } catch (error) {
@@ -153,6 +163,8 @@ const deleteWebsite = async (req, res, next) => {
     }
 
     await TextChunk.deleteMany({ website: website._id });
+    await StructuredRecord.deleteMany({ website: website._id });
+    await CrawlJob.deleteMany({ website: website._id });
     await ExtractedPage.deleteMany({ website: website._id });
     await website.deleteOne();
 

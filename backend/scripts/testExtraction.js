@@ -106,7 +106,7 @@ const runTests = async () => {
   });
 
   const apiBase = `http://127.0.0.1:${apiServer.address().port}`;
-  const targetBase = `http://localhost:${mockSite.address().port}`;
+  const targetBase = `http://127.0.0.1:${mockSite.address().port}`;
   const testEmail = `phase3_tester_${Date.now()}@example.com`;
   let userId;
 

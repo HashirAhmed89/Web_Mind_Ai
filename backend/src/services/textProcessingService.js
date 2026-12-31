@@ -1,6 +1,7 @@
 const Website = require('../models/Website');
 const ExtractedPage = require('../models/ExtractedPage');
 const TextChunk = require('../models/TextChunk');
+const { computeContentHash } = require('./crawlDiscoveryService');
 
 const DEFAULT_CHUNK_SIZE = 800;
 const DEFAULT_CHUNK_OVERLAP = 150;
@@ -251,13 +252,14 @@ const chunkBlocks = (blocks, { chunkSize = DEFAULT_CHUNK_SIZE, chunkOverlap = DE
 };
 
 /**
- * Retrieve extracted pages for a website, clean/normalize text, chunk it,
- * attach metadata, and persist TextChunk documents in MongoDB.
+ * Retrieve extracted pages for a website, clean/normalize text, chunk it incrementally
+ * (skipping unchanged pages so existing embeddings are preserved!), and persist TextChunk docs.
  */
 const processWebsiteContent = async (websiteId, options = {}) => {
   const chunkSize = options.chunkSize !== undefined ? Number(options.chunkSize) : DEFAULT_CHUNK_SIZE;
   const chunkOverlap = options.chunkOverlap !== undefined ? Number(options.chunkOverlap) : DEFAULT_CHUNK_OVERLAP;
   const deduplicateAcrossPages = options.deduplicateAcrossPages !== false;
+  const force = Boolean(options.force);
 
   if (!Number.isFinite(chunkSize) || chunkSize < MIN_CHUNK_SIZE || chunkSize > MAX_CHUNK_SIZE) {
     const err = new Error(`chunkSize must be between ${MIN_CHUNK_SIZE} and ${MAX_CHUNK_SIZE} characters`);
@@ -278,56 +280,124 @@ const processWebsiteContent = async (websiteId, options = {}) => {
     throw err;
   }
 
-  const pages = await ExtractedPage.find({ website: website._id }).sort({ createdAt: 1 });
+  const pages = await ExtractedPage.find({ website: website._id }).sort({ depth: 1, createdAt: 1 });
   if (pages.length === 0) {
     const err = new Error('No extracted content found for this website. Please extract the website first.');
     err.statusCode = 400;
     throw err;
   }
 
-  const seenGlobalParagraphs = deduplicateAcrossPages ? new Set() : null;
-  const chunkDocs = [];
-  let globalChunkNumber = 1;
+  const validPageIds = new Set(pages.map((p) => String(p._id)));
+
+  // Remove orphaned chunks whose pages were removed
+  const existingChunks = await TextChunk.find({ website: website._id }).select(
+    '_id page chunkNumber contentHash embeddingStatus'
+  );
+  const orphanIds = existingChunks
+    .filter((c) => !validPageIds.has(String(c.page)))
+    .map((c) => c._id);
+  if (orphanIds.length > 0) {
+    await TextChunk.deleteMany({ _id: { $in: orphanIds } });
+  }
+
+  const chunksByPage = new Map();
+  let maxChunkNumber = 0;
+  for (const c of existingChunks) {
+    if (c.chunkNumber > maxChunkNumber) maxChunkNumber = c.chunkNumber;
+    const pid = String(c.page);
+    if (!validPageIds.has(pid)) continue;
+    if (!chunksByPage.has(pid)) chunksByPage.set(pid, []);
+    chunksByPage.get(pid).push(c);
+  }
+
+  if (force) {
+    await TextChunk.deleteMany({ website: website._id });
+    chunksByPage.clear();
+    maxChunkNumber = 0;
+  }
+
+  const seenGlobalParagraphs = deduplicateAcrossPages && force ? new Set() : null;
+  let pagesProcessed = 0;
+  let pagesSkippedUnchanged = 0;
+  let chunksCreated = 0;
+  let chunksUnchanged = 0;
+  const newChunkDocs = [];
 
   for (const page of pages) {
+    const pid = String(page._id);
+    const pageHash = page.contentHash || computeContentHash(`${page.title || ''}\n${page.rawText || ''}`);
+    const existingForPage = chunksByPage.get(pid) || [];
+
+    // Incremental skip: unchanged page keeps all existing chunks & embeddings!
+    if (
+      !force &&
+      existingForPage.length > 0 &&
+      existingForPage.every((c) => c.contentHash && c.contentHash === pageHash)
+    ) {
+      pagesSkippedUnchanged += 1;
+      chunksUnchanged += existingForPage.length;
+      continue;
+    }
+
+    // Remove stale chunks for this modified page only
+    if (existingForPage.length > 0) {
+      await TextChunk.deleteMany({ website: website._id, page: page._id });
+    }
+
     const blocks = buildPageBlocks(page, seenGlobalParagraphs);
     const pageChunks = chunkBlocks(blocks, { chunkSize, chunkOverlap });
     const pageTitle = normalizeAndCleanText(page.title || website.title || '');
 
     for (const chunk of pageChunks) {
+      maxChunkNumber += 1;
       const wordCount = chunk.content.split(/\s+/).filter(Boolean).length;
-      chunkDocs.push({
+      newChunkDocs.push({
         website: website._id,
         page: page._id,
         user: website.user,
-        chunkNumber: globalChunkNumber,
+        chunkNumber: maxChunkNumber,
         content: chunk.content,
         charCount: chunk.content.length,
         wordCount,
+        contentHash: pageHash,
         metadata: {
           websiteId: website._id,
           pageUrl: page.url,
           title: pageTitle,
-          chunkNumber: globalChunkNumber,
+          chunkNumber: maxChunkNumber,
           headings: chunk.headings,
         },
         embeddingStatus: 'pending',
       });
-      globalChunkNumber += 1;
+      chunksCreated += 1;
     }
+
+    page.contentHash = pageHash;
+    page.indexingStatus = pageChunks.length > 0 ? 'processed' : 'indexed';
+    await page.save();
+    pagesProcessed += 1;
   }
 
-  await TextChunk.deleteMany({ website: website._id });
-  const savedChunks = chunkDocs.length > 0 ? await TextChunk.insertMany(chunkDocs) : [];
+  if (newChunkDocs.length > 0) {
+    await TextChunk.insertMany(newChunkDocs);
+  }
 
-  website.chunksCount = savedChunks.length;
+  const allChunks = await TextChunk.find({ website: website._id }).sort({ chunkNumber: 1 });
+  website.chunksCount = allChunks.length;
   website.lastProcessedAt = new Date();
   await website.save();
 
   return {
     website,
-    chunks: savedChunks,
-    config: { chunkSize, chunkOverlap, deduplicateAcrossPages },
+    chunks: allChunks,
+    config: { chunkSize, chunkOverlap, deduplicateAcrossPages, force },
+    stats: {
+      pagesProcessed,
+      pagesSkippedUnchanged,
+      chunksCreated,
+      chunksUnchanged,
+      orphansRemoved: orphanIds.length,
+    },
   };
 };
 

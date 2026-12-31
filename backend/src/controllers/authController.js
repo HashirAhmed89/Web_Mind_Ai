@@ -9,6 +9,7 @@ const generateToken = (userId) => {
   }
 
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
+    algorithm: 'HS256',
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
 };
@@ -36,12 +37,16 @@ const registerUser = async (req, res, next) => {
     const errors = [];
     if (!trimmedName || trimmedName.length < 2) {
       errors.push('Name is required and must be at least 2 characters');
+    } else if (trimmedName.length > 100) {
+      errors.push('Name cannot exceed 100 characters');
     }
-    if (!normalizedEmail || !EMAIL_REGEX.test(normalizedEmail)) {
+    if (!normalizedEmail || !EMAIL_REGEX.test(normalizedEmail) || normalizedEmail.length > 254) {
       errors.push('A valid email address is required');
     }
     if (!rawPassword || rawPassword.length < 6) {
       errors.push('Password is required and must be at least 6 characters');
+    } else if (rawPassword.length > 128) {
+      errors.push('Password cannot exceed 128 characters');
     }
 
     if (errors.length > 0) {
@@ -97,10 +102,17 @@ const loginUser = async (req, res, next) => {
       });
     }
 
-    if (!EMAIL_REGEX.test(normalizedEmail)) {
+    if (!EMAIL_REGEX.test(normalizedEmail) || normalizedEmail.length > 254) {
       return res.status(400).json({
         success: false,
         message: 'Please provide a valid email address',
+      });
+    }
+
+    if (rawPassword.length > 128) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid email or password',
       });
     }
 

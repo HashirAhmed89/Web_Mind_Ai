@@ -5,31 +5,57 @@ const websiteRoutes = require('./routes/websiteRoutes');
 const llmRoutes = require('./routes/llmRoutes');
 const agentRoutes = require('./routes/agentRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+const {
+  securityHeaders,
+  sanitizeInput,
+  createRateLimiter,
+} = require('./middleware/securityMiddleware');
 
 const app = express();
 
-// CORS configuration
+// Hide Express server fingerprint
+app.disable('x-powered-by');
+
+// Apply baseline HTTP security headers
+app.use(securityHeaders);
+
+// CORS configuration (never combine wildcard '*' with credentials: true)
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
-  .filter(Boolean);
+  .filter((origin) => origin && origin !== '*');
 
 app.use(
   cors({
     origin: (origin, callback) => {
       // Allow requests with no Origin header (e.g., Postman, curl, server-to-server)
-      if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS policy blocked origin: ${origin}`));
+      const corsErr = new Error('CORS policy blocked this origin');
+      corsErr.statusCode = 403;
+      return callback(corsErr);
     },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 
 // Body parsing middleware
 app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+
+// Reject NoSQL operator ($-keys) and prototype pollution keys
+app.use(sanitizeInput);
+
+// Baseline API rate limiting
+const apiRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 300,
+  message: 'Too many API requests, please try again later.',
+});
+app.use('/api', apiRateLimiter);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

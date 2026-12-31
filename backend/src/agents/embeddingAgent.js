@@ -1,9 +1,9 @@
 const { embedWebsiteChunks } = require('../services/embeddingService');
-const { makeAgentMessage, runWithRetry } = require('./agentHelpers');
+const { makeAgentMessage, runWithRetry, updateWebsiteStage } = require('./agentHelpers');
 
 /**
  * Task 7: Embedding Agent
- * Generates and stores vector embeddings via embeddingService (nomic-embed-text).
+ * Generates and stores vector embeddings via embeddingService (Google Gemini gemini-embedding-001, 768-d).
  */
 const embeddingAgentNode = async (state) => {
   if (state.halted) return {};
@@ -28,6 +28,12 @@ const embeddingAgentNode = async (state) => {
     };
   }
 
+  await updateWebsiteStage(state.websiteId, {
+    status: 'processing',
+    processingStage: 'generating_embeddings',
+    errorMessage: null,
+  });
+
   const opts = state.options || {};
   const exec = await runWithRetry(
     'embedding_agent',
@@ -36,6 +42,12 @@ const embeddingAgentNode = async (state) => {
   );
 
   if (!exec.ok) {
+    const errMsg = exec.errors[exec.errors.length - 1]?.message || 'Embedding generation failed';
+    await updateWebsiteStage(state.websiteId, {
+      status: 'failed',
+      processingStage: 'failed',
+      errorMessage: errMsg.slice(0, 500),
+    });
     return {
       stage: 'failed',
       halted: true,
@@ -46,7 +58,7 @@ const embeddingAgentNode = async (state) => {
           'embedding_agent',
           'orchestrator',
           'error',
-          `Embedding failed after ${exec.attempts} attempt(s): ${exec.errors[exec.errors.length - 1]?.message}`
+          `Embedding failed after ${exec.attempts} attempt(s): ${errMsg}`
         ),
       ],
     };

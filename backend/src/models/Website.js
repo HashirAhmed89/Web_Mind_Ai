@@ -26,18 +26,54 @@ const websiteSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['pending', 'processing', 'completed', 'failed'],
+      enum: ['pending', 'processing', 'completed', 'partial_completed', 'failed'],
+      default: 'pending',
+    },
+    processingStage: {
+      type: String,
+      enum: [
+        'pending',
+        'discovering',
+        'crawling',
+        'extracting',
+        'extracting_structured',
+        'processing',
+        'generating_embeddings',
+        'ready',
+        'partial_completed',
+        'failed',
+      ],
       default: 'pending',
     },
     errorMessage: {
       type: String,
       default: null,
     },
+    pagesDiscovered: {
+      type: Number,
+      default: 0,
+    },
     pagesExtracted: {
       type: Number,
       default: 0,
     },
+    pagesFailed: {
+      type: Number,
+      default: 0,
+    },
+    structuredRecordsCount: {
+      type: Number,
+      default: 0,
+    },
+    activeCrawlJobId: {
+      type: String,
+      default: null,
+    },
     lastExtractedAt: {
+      type: Date,
+      default: null,
+    },
+    lastCrawledAt: {
       type: Date,
       default: null,
     },

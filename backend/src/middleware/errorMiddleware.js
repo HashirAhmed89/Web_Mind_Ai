@@ -17,7 +17,7 @@ const errorHandler = (err, req, res, next) => {
   // Mongoose invalid ObjectId
   if (err.name === 'CastError') {
     statusCode = 400;
-    message = `Invalid ${err.path}: ${err.value}`;
+    message = `Invalid ${err.path} format`;
   }
 
   // Mongoose duplicate key error
@@ -36,14 +36,12 @@ const errorHandler = (err, req, res, next) => {
   }
 
   // JWT errors
-  if (err.name === 'JsonWebTokenError') {
-    statusCode = 401;
-    message = 'Invalid authentication token';
-  }
-
   if (err.name === 'TokenExpiredError') {
     statusCode = 401;
     message = 'Authentication token has expired';
+  } else if (err.name === 'JsonWebTokenError') {
+    statusCode = 401;
+    message = 'Invalid authentication token';
   }
 
   // Malformed JSON payload
@@ -52,10 +50,24 @@ const errorHandler = (err, req, res, next) => {
     message = 'Invalid JSON payload';
   }
 
+  // Oversized JSON payload
+  if (err.type === 'entity.too.large') {
+    statusCode = 413;
+    message = 'Request payload exceeds maximum allowed size';
+  }
+
+  // Avoid leaking internal error messages for unexpected 500 errors
+  if (statusCode >= 500 && !err.code) {
+    console.error(`[ServerError] ${req.method} ${req.originalUrl}: ${err.message}`);
+    if (statusCode === 500) {
+      message = 'Internal Server Error';
+    }
+  }
+
   res.status(statusCode).json({
     success: false,
     message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    ...(process.env.EXPOSE_ERROR_STACK === 'true' && { stack: err.stack }),
   });
 };
 

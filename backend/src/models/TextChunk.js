@@ -63,6 +63,11 @@ const textChunkSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    contentHash: {
+      type: String,
+      default: '',
+      index: true,
+    },
     metadata: {
       type: chunkMetadataSchema,
       required: true,
@@ -100,6 +105,11 @@ const textChunkSchema = new mongoose.Schema(
 );
 
 textChunkSchema.index({ website: 1, chunkNumber: 1 }, { unique: true });
+textChunkSchema.index({ website: 1, page: 1 });
+textChunkSchema.index(
+  { content: 'text', 'metadata.title': 'text' },
+  { weights: { 'metadata.title': 3, content: 1 }, name: 'text_chunk_search_idx' }
+);
 
 textChunkSchema.set('toJSON', {
   transform: (_doc, ret) => {

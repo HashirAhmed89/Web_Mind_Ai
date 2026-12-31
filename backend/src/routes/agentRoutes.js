@@ -2,6 +2,7 @@ const express = require('express');
 const {
   getAgentArchitecture,
   startAgentWorkflow,
+  streamAgentWorkflow,
   approveAgentWorkflow,
   listAgentWorkflows,
   getAgentWorkflowById,
@@ -14,6 +15,7 @@ router.use(protect);
 
 router.get('/architecture', getAgentArchitecture);
 router.post('/workflows/run', startAgentWorkflow);
+router.post('/workflows/stream', streamAgentWorkflow);
 router.post('/workflows/:workflowId/approve', approveAgentWorkflow);
 router.get('/workflows', listAgentWorkflows);
 router.get('/workflows/:workflowId', getAgentWorkflowById);

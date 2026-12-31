@@ -602,7 +602,7 @@ const createAdaptedOllamaModel = async ({
   trainItems = [],
 }) => {
   const llmConfig = getLlmConfig();
-  const resolvedBase = baseModel || llmConfig.model || 'qwen2.5:0.5b';
+  const resolvedBase = baseModel || 'qwen2.5:0.5b';
 
   const fewShotMessages = [];
   for (const item of trainItems.slice(0, 2)) {

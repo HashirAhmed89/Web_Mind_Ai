@@ -24,6 +24,12 @@ const {
   adaptWebsiteModel,
   evaluateWebsiteModels,
 } = require('../controllers/datasetController');
+const {
+  startCrawl,
+  getCrawlProgress,
+  retryFailedPages,
+  getStructuredRecords,
+} = require('../controllers/crawlController');
 const { protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
@@ -35,6 +41,10 @@ router.route('/').post(createWebsite).get(getUserWebsites);
 router.route('/:id').get(getWebsiteById).delete(deleteWebsite);
 router.post('/:id/extract', extractWebsite);
 router.get('/:id/content', getWebsiteContent);
+router.post('/:id/crawl', startCrawl);
+router.get('/:id/progress', getCrawlProgress);
+router.post('/:id/retry-failed', retryFailedPages);
+router.get('/:id/structured', getStructuredRecords);
 router.post('/:id/process', processWebsite);
 router.get('/:id/chunks', getWebsiteChunks);
 router.post('/:id/embed', embedWebsite);

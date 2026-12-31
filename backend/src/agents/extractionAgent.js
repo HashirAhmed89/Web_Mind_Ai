@@ -1,5 +1,5 @@
 const { extractWebsiteContent } = require('../services/extractionService');
-const { makeAgentMessage, runWithRetry } = require('./agentHelpers');
+const { makeAgentMessage, runWithRetry, updateWebsiteStage } = require('./agentHelpers');
 
 /**
  * Task 5: Extraction Agent
@@ -29,6 +29,12 @@ const extractionAgentNode = async (state) => {
     };
   }
 
+  await updateWebsiteStage(state.websiteId, {
+    status: 'processing',
+    processingStage: 'extracting',
+    errorMessage: null,
+  });
+
   const opts = state.options || {};
   const exec = await runWithRetry(
     'extraction_agent',
@@ -42,6 +48,12 @@ const extractionAgentNode = async (state) => {
   );
 
   if (!exec.ok) {
+    const errMsg = exec.errors[exec.errors.length - 1]?.message || 'Extraction failed';
+    await updateWebsiteStage(state.websiteId, {
+      status: 'failed',
+      processingStage: 'failed',
+      errorMessage: errMsg.slice(0, 500),
+    });
     return {
       stage: 'failed',
       halted: true,
@@ -52,7 +64,7 @@ const extractionAgentNode = async (state) => {
           'extraction_agent',
           'orchestrator',
           'error',
-          `Extraction failed after ${exec.attempts} attempt(s): ${exec.errors[exec.errors.length - 1]?.message}`
+          `Extraction failed after ${exec.attempts} attempt(s): ${errMsg}`
         ),
       ],
     };

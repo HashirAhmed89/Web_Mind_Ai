@@ -1,5 +1,5 @@
 const { processWebsiteContent } = require('../services/textProcessingService');
-const { makeAgentMessage, runWithRetry } = require('./agentHelpers');
+const { makeAgentMessage, runWithRetry, updateWebsiteStage } = require('./agentHelpers');
 
 /**
  * Task 6: Processing Agent
@@ -28,6 +28,12 @@ const processingAgentNode = async (state) => {
     };
   }
 
+  await updateWebsiteStage(state.websiteId, {
+    status: 'processing',
+    processingStage: 'processing',
+    errorMessage: null,
+  });
+
   const opts = state.options || {};
   const exec = await runWithRetry(
     'processing_agent',
@@ -40,6 +46,12 @@ const processingAgentNode = async (state) => {
   );
 
   if (!exec.ok) {
+    const errMsg = exec.errors[exec.errors.length - 1]?.message || 'Text processing failed';
+    await updateWebsiteStage(state.websiteId, {
+      status: 'failed',
+      processingStage: 'failed',
+      errorMessage: errMsg.slice(0, 500),
+    });
     return {
       stage: 'failed',
       halted: true,
@@ -50,7 +62,7 @@ const processingAgentNode = async (state) => {
           'processing_agent',
           'orchestrator',
           'error',
-          `Processing failed after ${exec.attempts} attempt(s): ${exec.errors[exec.errors.length - 1]?.message}`
+          `Processing failed after ${exec.attempts} attempt(s): ${errMsg}`
         ),
       ],
     };

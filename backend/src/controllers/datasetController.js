@@ -6,6 +6,11 @@ const {
   evaluateModelsOnValidation,
 } = require('../services/datasetService');
 
+const MODEL_NAME_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,100}$/;
+const PROTECTED_MODELS = new Set(['webmind-qwen-finetuned']);
+
+const isSafeModelName = (name) => typeof name === 'string' && MODEL_NAME_REGEX.test(name.trim());
+
 const findOwnedWebsite = async (id, userId, res) => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
     res.status(400).json({ success: false, message: 'Invalid website ID format' });
@@ -71,10 +76,37 @@ const adaptWebsiteModel = async (req, res, next) => {
     if (!website) return;
 
     const { modelName, baseModel } = req.body || {};
+    const targetModel = typeof modelName === 'string' && modelName.trim() ? modelName.trim() : 'webmind-qwen2.5:0.5b';
+    const configuredPrimary = (process.env.LLM_MODEL || '').trim().toLowerCase();
+
+    if (!isSafeModelName(targetModel)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid modelName format',
+      });
+    }
+
+    if (
+      PROTECTED_MODELS.has(targetModel.toLowerCase()) ||
+      (configuredPrimary && targetModel.toLowerCase() === configuredPrimary)
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: 'Overwriting the protected primary fine-tuned model is not allowed',
+      });
+    }
+
+    if (baseModel !== undefined && !isSafeModelName(baseModel)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid baseModel format',
+      });
+    }
+
     const dataset = await exportWebsiteDataset(website, { writeFiles: false });
     const adapted = await createAdaptedOllamaModel({
-      modelName: modelName || 'webmind-qwen2.5:0.5b',
-      baseModel,
+      modelName: targetModel,
+      baseModel: baseModel ? baseModel.trim() : undefined,
       trainItems: dataset.trainItems,
     });
 
@@ -99,6 +131,19 @@ const evaluateWebsiteModels = async (req, res, next) => {
     if (!website) return;
 
     const { baseModel, adaptedModel, validationRatio } = req.body || {};
+    if (baseModel !== undefined && !isSafeModelName(baseModel)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid baseModel format',
+      });
+    }
+    if (adaptedModel !== undefined && !isSafeModelName(adaptedModel)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid adaptedModel format',
+      });
+    }
+
     const dataset = await exportWebsiteDataset(website, {
       validationRatio,
       writeFiles: false,
@@ -106,8 +151,8 @@ const evaluateWebsiteModels = async (req, res, next) => {
 
     const evaluation = await evaluateModelsOnValidation({
       valItems: dataset.valItems,
-      baseModel: baseModel || 'qwen2.5:0.5b',
-      adaptedModel: adaptedModel || 'webmind-qwen2.5:0.5b',
+      baseModel: baseModel ? baseModel.trim() : 'qwen2.5:0.5b',
+      adaptedModel: adaptedModel ? adaptedModel.trim() : 'webmind-qwen2.5:0.5b',
     });
 
     return res.status(200).json({

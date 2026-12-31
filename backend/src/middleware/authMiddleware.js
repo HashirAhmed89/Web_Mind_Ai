@@ -28,7 +28,16 @@ const protect = async (req, res, next) => {
       });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({
+        success: false,
+        message: 'Authentication service is not configured',
+      });
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ['HS256'],
+    });
     const user = await User.findById(decoded.id).select('-password');
 
     if (!user) {
@@ -41,6 +50,12 @@ const protect = async (req, res, next) => {
     req.user = user;
     next();
   } catch (error) {
+    if (error instanceof jwt.TokenExpiredError) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication token has expired',
+      });
+    }
     if (error instanceof jwt.JsonWebTokenError) {
       return res.status(401).json({
         success: false,

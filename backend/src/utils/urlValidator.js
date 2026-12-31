@@ -188,6 +188,70 @@ const isBlockedHostname = (hostname) => {
   return false;
 };
 
+const TRACKING_PARAM_PREFIXES = ['utm_', 'ga_', 'pk_', 'mc_', 'hsa_', 'mkt_'];
+const TRACKING_PARAM_EXACT = new Set([
+  'fbclid',
+  'gclid',
+  'dclid',
+  'msclkid',
+  'yclid',
+  'twclid',
+  'igshid',
+  'ref',
+  'ref_src',
+  'source',
+  'sessionid',
+  'jsessionid',
+  'phpsessid',
+  'sid',
+  '_hsenc',
+  '_hsmi',
+  '_ga',
+  '_gl',
+]);
+
+const DANGEROUS_PATH_REGEX =
+  /\/(logout|log-out|signout|sign-out|delete-account|unsubscribe|remove-item|cart\/clear|checkout\/submit)\b/i;
+const DANGEROUS_QUERY_REGEX = /(^|&)(action=(logout|delete|remove|destroy|unsubscribe))/i;
+
+/**
+ * Strip known tracking query parameters and sort remaining parameters for deterministic deduplication.
+ */
+const stripTrackingParams = (urlObj) => {
+  const params = new URLSearchParams(urlObj.search);
+  const toDelete = [];
+  for (const key of params.keys()) {
+    const lower = key.toLowerCase();
+    if (
+      TRACKING_PARAM_EXACT.has(lower) ||
+      TRACKING_PARAM_PREFIXES.some((prefix) => lower.startsWith(prefix))
+    ) {
+      toDelete.push(key);
+    }
+  }
+  for (const key of toDelete) {
+    params.delete(key);
+  }
+  const sortedEntries = [...params.entries()].sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+  const next = new URLSearchParams(sortedEntries);
+  const str = next.toString();
+  urlObj.search = str ? `?${str}` : '';
+};
+
+/**
+ * Return true if a URL looks like a logout, destructive action, or crawler trap link.
+ */
+const isDangerousCrawlUrl = (rawUrl) => {
+  try {
+    const parsed = new URL(rawUrl);
+    if (DANGEROUS_PATH_REGEX.test(parsed.pathname)) return true;
+    if (DANGEROUS_QUERY_REGEX.test(parsed.search)) return true;
+    return false;
+  } catch {
+    return true;
+  }
+};
+
 /**
  * Validate that a URL string is a well-formed, safe HTTP or HTTPS URL
  * and return a normalized representation for duplicate detection.
@@ -239,8 +303,9 @@ const validateAndNormalizeUrl = (rawUrl) => {
     return { isValid: false, error: 'Please provide a valid website hostname' };
   }
 
-  // Strip fragment for canonical storage & comparison
+  // Strip fragment and tracking parameters for canonical storage & deduplication
   parsed.hash = '';
+  stripTrackingParams(parsed);
   const canonicalUrl = parsed.toString();
 
   // Normalize trailing slash on path for duplicate detection
@@ -345,4 +410,6 @@ module.exports = {
   validateAndNormalizeUrl,
   assertSafeUrlAndResolve,
   isPublicIp,
+  isDangerousCrawlUrl,
+  stripTrackingParams,
 };

@@ -1,6 +1,21 @@
+const Website = require('../models/Website');
+
 const nowIso = () => new Date().toISOString();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Safely update a Website's status/processingStage/errorMessage without throwing
+ * if the website document was deleted concurrently.
+ */
+const updateWebsiteStage = async (websiteId, updates = {}) => {
+  if (!websiteId) return;
+  try {
+    await Website.findByIdAndUpdate(websiteId, { $set: updates });
+  } catch {
+    // Ignore transient stage-tracking errors or concurrently deleted documents
+  }
+};
 
 /**
  * Create a structured agent-to-agent communication message.
@@ -60,4 +75,5 @@ module.exports = {
   nowIso,
   makeAgentMessage,
   runWithRetry,
+  updateWebsiteStage,
 };

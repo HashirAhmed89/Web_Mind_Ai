@@ -4,9 +4,9 @@ const TextChunk = require('../models/TextChunk');
 const {
   embedWebsiteChunks,
   searchSimilarChunks,
-  askWebsiteWithRag,
   getEmbeddingConfig,
 } = require('../services/embeddingService');
+const { runAgentWorkflow } = require('../agents/workflowGraph');
 
 /**
  * Validate website ID, existence, and ownership.
@@ -112,6 +112,13 @@ const searchWebsiteChunks = async (req, res, next) => {
       });
     }
 
+    if (query.trim().length > 1000) {
+      return res.status(400).json({
+        success: false,
+        message: 'Query cannot exceed 1000 characters',
+      });
+    }
+
     const result = await searchSimilarChunks(website._id, query.trim(), { topK, minScore });
 
     return res.status(200).json({
@@ -126,7 +133,7 @@ const searchWebsiteChunks = async (req, res, next) => {
 };
 
 /**
- * Complete RAG endpoint: retrieve relevant chunks + generate answer via Ollama.
+ * Complete RAG endpoint: ALWAYS executes through the mandatory LangGraph multi-agent workflow.
  * POST /api/websites/:id/ask (Private)
  */
 const askWebsite = async (req, res, next) => {
@@ -134,7 +141,7 @@ const askWebsite = async (req, res, next) => {
     const website = await findOwnedWebsite(req.params.id, req.user._id, res);
     if (!website) return;
 
-    const { question, topK, temperature, maxTokens } = req.body || {};
+    const { question, topK, temperature, maxTokens, provider, model } = req.body || {};
     if (typeof question !== 'string' || !question.trim()) {
       return res.status(400).json({
         success: false,
@@ -142,16 +149,73 @@ const askWebsite = async (req, res, next) => {
       });
     }
 
-    const result = await askWebsiteWithRag(website, question, {
-      topK,
-      temperature,
-      maxTokens,
+    if (question.trim().length > 1000) {
+      return res.status(400).json({
+        success: false,
+        message: 'Question cannot exceed 1000 characters',
+      });
+    }
+
+    if (provider !== undefined && !['gemini', 'ollama'].includes(String(provider).trim().toLowerCase())) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid provider. Supported providers are "gemini" and "ollama".',
+      });
+    }
+
+    if (model !== undefined && (typeof model !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,100}$/.test(model.trim()))) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid model name format',
+      });
+    }
+
+    const wfResult = await runAgentWorkflow({
+      userId: req.user._id,
+      websiteId: website._id,
+      question: question.trim(),
+      options: {
+        topK,
+        temperature,
+        maxTokens,
+        provider,
+        model,
+      },
     });
 
+    const run = wfResult.run;
+    if (run.status === 'failed' && !run.results?.answer?.answer) {
+      const lastErr = run.errors?.[run.errors.length - 1]?.message || 'Agent workflow failed';
+      return res.status(502).json({
+        success: false,
+        message: lastErr,
+        workflowId: wfResult.workflowId,
+        run,
+      });
+    }
+
+    const answerData = run.results?.answer || {};
     return res.status(200).json({
       success: true,
       websiteId: website._id,
-      ...result,
+      workflowId: wfResult.workflowId,
+      question: question.trim(),
+      answer: answerData.answer || '',
+      provider: answerData.provider || provider || 'ollama',
+      model: answerData.model || model || '',
+      embeddingModel: run.results?.retrieval?.embeddingModel || getEmbeddingConfig().model,
+      retrievalMode: run.results?.retrieval?.strategy || 'hybrid_rrf',
+      usage: answerData.usage || null,
+      sources: Array.isArray(answerData.sources) ? answerData.sources : [],
+      workflow: {
+        workflowId: wfResult.workflowId,
+        status: run.status,
+        completedSteps: run.completedSteps || [],
+        retryCounts: run.retryCounts || {},
+        evaluation: run.results?.evaluation || null,
+        retrievalValidation: run.results?.retrievalValidation || null,
+        messages: run.messages || [],
+      },
     });
   } catch (error) {
     return next(error);
